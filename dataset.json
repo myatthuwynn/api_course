@@ -1,0 +1,202 @@
+[
+  {
+    "prompt_inputs": {
+      "name": "Michael Chen",
+      "age": "24",
+      "occupation": "Professional Soccer Player",
+      "Diagnosis": "Complete anterior cruciate ligament (ACL) tear, right knee",
+      "treatment_plan": "Arthroscopic ACL reconstruction using autograft hamstring tendon, followed by 6-month supervised physical therapy program",
+      "purpose": "Medical documentation for insurance claim and employer notification",
+      "restrictions": "No running, jumping, or pivoting movements for 3 months; no sports participation for 6 months; avoid stairs when possible; use crutches for 2 weeks",
+      "ID": "OP-2024-087543"
+    },
+    "solution_criteria": [
+      "Letter is formatted as a professional medical document with proper letterhead, date, and patient identification",
+      "Clearly explains the ACL tear diagnosis in understandable medical language with brief explanation of the condition",
+      "Outlines the surgical treatment plan and post-operative rehabilitation expectations",
+      "Specifies activity restrictions and functional limitations relevant to the patient's athletic occupation",
+      "Includes appropriate professional tone and signature from orthopedic surgeon"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a common orthopedic condition (ACL tear) for a young athletic patient"
+  },
+  {
+    "prompt_inputs": {
+      "name": "Margaret Johnson",
+      "age": "72",
+      "occupation": "Retired Teacher",
+      "Diagnosis": "Osteoarthritis of bilateral knees with moderate degenerative changes",
+      "treatment_plan": "Physical therapy 2x weekly for 8 weeks, NSAIDs as needed, weight management counseling, home exercises, follow-up imaging in 3 months",
+      "purpose": "Work restriction letter for insurance and employer documentation",
+      "restrictions": "No prolonged standing over 30 minutes, no heavy lifting over 10 lbs, avoid stairs when possible, no high-impact activities",
+      "ID": "OP-2024-087543"
+    },
+    "solution_criteria": [
+      "Letter is formatted professionally as a medical document with proper letterhead elements and date",
+      "Clearly explains the osteoarthritis diagnosis and its impact on patient function",
+      "Specifies all activity restrictions and limitations mentioned in the restrictions field",
+      "Includes the recommended treatment plan and expected duration"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a degenerative condition (osteoarthritis) for an elderly patient"
+  },
+  {
+    "prompt_inputs": {
+      "name": "Emma Richardson",
+      "age": "12",
+      "occupation": "Student",
+      "Diagnosis": "Salter-Harris Type II growth plate fracture of the distal femur (left knee)",
+      "treatment_plan": "Immobilization in a knee brace for 6 weeks, followed by physical therapy. No surgery required at this time. Follow-up X-rays at 3 and 6 weeks to monitor healing.",
+      "purpose": "Provide parents with clear explanation of the injury, treatment expectations, activity restrictions, and signs requiring immediate medical attention",
+      "restrictions": "No weight-bearing on left leg for 4 weeks, no running or jumping for 8 weeks, limited stair climbing, no contact sports for 12 weeks",
+      "ID": "OP-2024-087543"
+    },
+    "solution_criteria": [
+      "Letter explains growth plate fracture in age-appropriate language accessible to parents without medical background",
+      "Clearly outlines treatment plan, duration, and expected healing timeline",
+      "Specifies all activity restrictions and when activities can resume",
+      "Includes warning signs (increased pain, swelling, fever) requiring immediate medical contact"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a pediatric orthopedic issue (growth plate fracture) requiring parent education"
+  },
+  {
+    "prompt_inputs": {
+      "name": "Margaret Johnson",
+      "age": "68",
+      "occupation": "Retired Teacher",
+      "Diagnosis": "Severe osteoarthritis of the right knee with meniscal tear",
+      "treatment_plan": "Total knee arthroplasty (TKA) performed on 2024-01-15 under general anesthesia; standard prosthetic implant placed; routine post-operative care protocol initiated",
+      "purpose": "To explain post-surgical recovery expectations, activity restrictions, and timeline for return to normal function",
+      "restrictions": "No weight-bearing on right leg for 2 weeks; avoid stairs and kneeling for 6 weeks; no driving for 4 weeks; limit standing to 15 minutes initially",
+      "ID": "OP-2024-087543"
+    },
+    "solution_criteria": [
+      "Letter is formatted as professional medical correspondence from an orthopedic surgeon",
+      "Clearly explains the diagnosis, procedure performed, and expected recovery timeline with specific milestones",
+      "Includes all activity restrictions and precautions with measurable parameters",
+      "Provides practical guidance on pain management, physical therapy, and when to seek urgent care"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a post-surgical condition letter explaining recovery expectations after joint replacement"
+  },
+  {
+    "prompt_inputs": {
+      "name": "Robert Mitchell",
+      "age": "52",
+      "occupation": "Software Developer",
+      "Diagnosis": "Chronic Rotator Cuff Syndrome with partial supraspinatus tear",
+      "treatment_plan": "Conservative management including physical therapy, anti-inflammatory medications, activity modification, and corticosteroid injection if needed",
+      "purpose": "Work accommodation letter and medical clearance documentation",
+      "restrictions": "No overhead lifting above shoulder height, avoid repetitive throwing motions, limit computer work to 2 hours with frequent breaks, no heavy pushing or pulling",
+      "ID": "OP-2024-087543"
+    },
+    "solution_criteria": [
+      "Letter clearly explains the rotator cuff condition and conservative treatment approach in patient-friendly language",
+      "Includes specific activity restrictions and workplace accommodations relevant to the patient's occupation",
+      "Contains professional orthopedic tone with appropriate medical terminology and clinical justification",
+      "Specifies treatment timeline and follow-up expectations"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a chronic pain condition (rotator cuff syndrome) requiring conservative management explanation"
+  },
+  {
+    "prompt_inputs": {
+      "name": "James Mitchell",
+      "age": "34",
+      "occupation": "Construction Worker",
+      "Diagnosis": "Compound fracture of the right tibia and fibula with soft tissue damage sustained from a fall from scaffolding",
+      "treatment_plan": "Open reduction and internal fixation (ORIF) with intramedullary nailing, debridement of devitalized tissue, and staged soft tissue reconstruction",
+      "purpose": "Work restriction and medical clearance documentation for employer and insurance",
+      "restrictions": "No weight-bearing on right lower extremity for 8 weeks, avoid heavy lifting and prolonged standing, physical therapy required",
+      "ID": "OP-2024-087543"
+    },
+    "solution_criteria": [
+      "Letter clearly describes the traumatic injury mechanism and surgical intervention with appropriate medical terminology",
+      "Specifies functional restrictions and recovery timeline relevant to the patient's occupation",
+      "Includes appropriate professional formatting and signature line for orthopedic surgeon verification"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a traumatic injury (compound fracture) requiring detailed surgical intervention description"
+  },
+  {
+    "prompt_inputs": {
+      "name": "Michael Johnson",
+      "age": "42",
+      "occupation": "Software Developer",
+      "Diagnosis": "Herniated disc at L4-L5 level with mild nerve compression",
+      "treatment_plan": "Conservative management including physical therapy (3x per week for 6 weeks), anti-inflammatory medications (Ibuprofen 400mg twice daily), and activity modification",
+      "purpose": "Work accommodation letter for employer documenting medical condition and work restrictions",
+      "restrictions": "No heavy lifting over 10 pounds, avoid prolonged sitting longer than 1 hour without breaks, no bending or twisting motions, avoid stair climbing when possible",
+      "ID": "OP-2024-087543"
+    },
+    "solution_criteria": [
+      "Letter uses plain, non-technical language explaining what a herniated disc is and how it affects the patient",
+      "Clearly lists all activity restrictions in patient-friendly terms without medical jargon",
+      "Includes the treatment plan and expected recovery timeline",
+      "Addresses the specific purpose (work accommodation) with appropriate recommendations for the employer"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a spinal condition (herniated disc) requiring non-technical patient-friendly language"
+  },
+  {
+    "prompt_inputs": {
+      "name": "James Mitchell",
+      "age": "34",
+      "occupation": "Professional soccer player",
+      "Diagnosis": "Medial meniscus tear of the right knee",
+      "treatment_plan": "Conservative management with physical therapy for 8 weeks, followed by re-evaluation for potential arthroscopic surgery if symptoms persist",
+      "purpose": "Medical certification letter for employer and insurance documentation",
+      "restrictions": "No running, jumping, or pivoting movements; avoid stairs when possible; no sports or athletic activities; limited walking to 30 minutes per session",
+      "ID": "ORH-2024-087543"
+    },
+    "solution_criteria": [
+      "Letter is formatted as a professional medical correspondence from an orthopedic surgeon with proper letterhead elements",
+      "Clearly states the diagnosis, treatment plan, and specific activity restrictions related to the meniscus tear",
+      "Includes a timeline for recovery and follow-up evaluation",
+      "Addresses the stated purpose (employer/insurance certification)"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a sports-related injury (meniscus tear) including activity restriction guidelines"
+  },
+  {
+    "prompt_inputs": {
+      "name": "Margaret Chen",
+      "age": "68",
+      "occupation": "Retired Teacher",
+      "Diagnosis": "Osteoporosis with T-score of -2.8 at lumbar spine",
+      "treatment_plan": "Alendronate 70mg weekly, Calcium 1200mg daily, Vitamin D3 2000IU daily, weight-bearing exercises 3x weekly",
+      "purpose": "Medical condition explanation letter for patient records and insurance documentation",
+      "restrictions": "Avoid high-impact activities, limit heavy lifting to less than 10kg, no contact sports, maintain upright posture during daily activities",
+      "ID": "OP-2024-087654"
+    },
+    "solution_criteria": [
+      "Letter clearly explains osteoporosis pathophysiology and why preventive care is necessary",
+      "Includes all prescribed medications and supplements with dosing information",
+      "Provides specific activity restrictions and safety guidelines for daily living",
+      "Recommends lifestyle modifications (diet, exercise, fall prevention) appropriate for metabolic bone disease management"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a metabolic bone condition (osteoporosis) requiring preventive care instructions"
+  },
+  {
+    "prompt_inputs": {
+      "name": "Margaret Chen",
+      "age": "34",
+      "occupation": "Elementary School Teacher",
+      "Diagnosis": "Bilateral hip dysplasia with early-stage osteoarthritis in right hip",
+      "treatment_plan": "Phase 1 (Months 1-3): Conservative management with physical therapy and anti-inflammatory medication. Phase 2 (Months 4-9): Arthroscopic hip surgery with labral repair if conservative therapy fails. Phase 3 (Month 10+): Pelvic osteotomy procedure if dysplasia progression continues.",
+      "purpose": "Work accommodation letter explaining activity restrictions and staged surgical timeline for employer",
+      "restrictions": "No repetitive bending, lifting over 10 pounds, prolonged standing over 2 hours, high-impact activities (running, jumping). Modified duties required during each treatment phase.",
+      "ID": "OP-2024-087451"
+    },
+    "solution_criteria": [
+      "Letter clearly explains the multi-phase treatment timeline with specific duration for each stage",
+      "Accurately describes hip dysplasia diagnosis and its progression risks",
+      "Specifies activity restrictions aligned with each treatment phase",
+      "Maintains professional medical tone appropriate for orthopedic correspondence"
+    ],
+    "task_description": "Write a condtion explained letter as an orthopedic surgeon for patient",
+    "scenario": "Testing with a complex multi-system orthopedic case (hip dysplasia) requiring staged treatment timeline explanation"
+  }
+]

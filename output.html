@@ -1,0 +1,795 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">8.1 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">90.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a common orthopedic condition (ACL tear) for a young athletic patient</td>
+                <td class="prompt-inputs"><strong>name:</strong> Michael Chen<br><strong>age:</strong> 24<br><strong>occupation:</strong> Professional Soccer Player<br><strong>Diagnosis:</strong> Complete anterior cruciate ligament (ACL) tear, right knee<br><strong>treatment_plan:</strong> Arthroscopic ACL reconstruction using autograft hamstring tendon, followed by 6-month supervised physical therapy program<br><strong>purpose:</strong> Medical documentation for insurance claim and employer notification<br><strong>restrictions:</strong> No running, jumping, or pivoting movements for 3 months; no sports participation for 6 months; avoid stairs when possible; use crutches for 2 weeks<br><strong>ID:</strong> OP-2024-087543</td>
+                <td class="criteria">• Letter is formatted as a professional medical document with proper letterhead, date, and patient identification<br>• Clearly explains the ACL tear diagnosis in understandable medical language with brief explanation of the condition<br>• Outlines the surgical treatment plan and post-operative rehabilitation expectations<br>• Specifies activity restrictions and functional limitations relevant to the patient's athletic occupation<br>• Includes appropriate professional tone and signature from orthopedic surgeon</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: Michael Chen | Age: 24 | ID: OP-2024-087543
+Occupation: Professional Soccer Player
+
+RE: CONDITION EXPLANATION LETTER — COMPLETE ANTERIOR CRUCIATE LIGAMENT (ACL) TEAR, RIGHT KNEE
+
+I am writing on behalf of Mr. Michael Chen, who is under my orthopaedic care at HMH for a complete ACL tear requiring surgical reconstruction.
+
+DIAGNOSIS AND EXPLANATION
+
+Mr. Chen has sustained a Complete Tear of the Anterior Cruciate Ligament (ACL) in his right knee. In simple terms, the ACL is a strong rope-like structure inside the knee that prevents the shin bone from sliding forward excessively and provides stability during cutting, pivoting, and jumping movements. A complete tear means this ligament is fully severed and cannot heal on its own. Without reconstruction, the knee becomes unstable and prone to recurrent "giving way" episodes, with high risk of secondary cartilage and meniscus damage.
+
+TREATMENT RATIONALE
+
+Arthroscopic ACL reconstruction using autograft hamstring tendon is the gold-standard treatment for active young patients. This minimally invasive procedure harvests a portion of Mr. Chen's own hamstring muscle tendon, which is then woven through the knee to replace the torn ACL. Using his own tissue provides excellent biological compatibility and strength. Reconstruction is essential to: (1) restore knee stability, (2) prevent chronic instability complications, and (3) enable safe return to professional soccer.
+
+FUNCTIONAL RESTRICTIONS AND DAILY GUIDANCE
+
+For the first 3 months post-operatively, Mr. Chen must:
+- Use crutches for 2 weeks; transition to single-leg support by week 3-4
+- Avoid ALL running, jumping, pivoting, and cutting movements
+- Avoid stairs where possible (use elevators; if stairs are unavoidable, step down one stair at a time using the handrail)
+- Wear a functional knee brace during all weight-bearing activities
+- Avoid driving a manual transmission vehicle for 6 weeks
+- NO professional soccer or competitive sports participation for minimum 6 months
+
+Permitted activities (weeks 1-12): walking on flat ground with crutches/brace, swimming (no flip turns), stationary cycling, upper body conditioning, and supervised physical therapy exercises.
+
+RECOVERY MILESTONES
+
+- Weeks 1-2: Crutch dependence; achieve full knee extension and 90° flexion
+- Weeks 3-6: Transition to single-leg support; achieve 110° flexion; begin quad strengthening
+- Weeks 7-12: Progress to full weight-bearing without crutches; achieve 125° flexion; begin balance and proprioceptive training
+- Months 4-6: Progressive running program, agility drills, and sport-specific training under supervision
+
+PAIN MANAGEMENT
+
+Post-operative pain is expected and normal:
+- Weeks 1-3: Paracetamol 1000mg four times daily + ibuprofen 400mg three times daily with food
+- Weeks 4-12: Paracetamol as needed; ice application 15-20 minutes, four times daily for first 6 weeks
+- Avoid NSAIDs after week 3 unless approved (may slow healing)
+
+LONG-TERM PROGNOSIS
+
+With successful surgery and strict adherence to supervised physiotherapy, Mr. Chen has an excellent prognosis for return to professional soccer. Approximately 90% of young athletes who undergo ACL reconstruction return to competitive sport. However, full functional recovery requires consistent 6-month rehabilitation. Progression to unrestricted sport is typically cleared after: (1) full pain-free range of motion, (2) quadriceps and hamstring strength at 90% of the contralateral side, (3) successful single-leg hop test performance at 90% symmetry, and (4) clearance from physiotherapist and surgeon.
+
+Failure to progress or recurrent instability episodes may indicate graft complications requiring further imaging and intervention. Follow-up assessment is scheduled at 6 weeks, 3 months, and 6 months post-operatively.
+
+Yours sincerely,
+
+**Dr. Saw Myat**
+Consultant</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution comprehensively meets all five mandatory criteria: professional formatting with letterhead/date/ID, clear diagnosis explanation in accessible language, surgical treatment plan outlined, activity restrictions specified for athletic occupation, and appropriate professional tone with signature. The document exceeds baseline requirements with detailed recovery milestones, pain management protocols, and prognosis statistics. The weaknesses identified are minor and do not violate mandatory requirements - they represent secondary refinements. The letter effectively serves its stated purpose for insurance claims and employer notification while maintaining medical credibility.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a degenerative condition (osteoarthritis) for an elderly patient</td>
+                <td class="prompt-inputs"><strong>name:</strong> Margaret Johnson<br><strong>age:</strong> 72<br><strong>occupation:</strong> Retired Teacher<br><strong>Diagnosis:</strong> Osteoarthritis of bilateral knees with moderate degenerative changes<br><strong>treatment_plan:</strong> Physical therapy 2x weekly for 8 weeks, NSAIDs as needed, weight management counseling, home exercises, follow-up imaging in 3 months<br><strong>purpose:</strong> Work restriction letter for insurance and employer documentation<br><strong>restrictions:</strong> No prolonged standing over 30 minutes, no heavy lifting over 10 lbs, avoid stairs when possible, no high-impact activities<br><strong>ID:</strong> OP-2024-087543</td>
+                <td class="criteria">• Letter is formatted professionally as a medical document with proper letterhead elements and date<br>• Clearly explains the osteoarthritis diagnosis and its impact on patient function<br>• Specifies all activity restrictions and limitations mentioned in the restrictions field<br>• Includes the recommended treatment plan and expected duration</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: Margaret Johnson | Age: 72 | ID: OP-2024-087543
+Occupation: Retired Teacher
+
+RE: CONDITION EXPLANATION LETTER — BILATERAL KNEE OSTEOARTHRITIS WITH MODERATE DEGENERATIVE CHANGES
+
+I am writing on behalf of Ms. Margaret Johnson, who is under my orthopaedic care at HMH for chronic bilateral knee arthritis requiring conservative management and activity restriction.
+
+DIAGNOSIS AND EXPLANATION
+
+Ms. Johnson has Bilateral Knee Osteoarthritis with moderate degenerative changes — wear of the cartilage (smooth shock-absorbing surface) in both knee joints. In simple terms, the protective cushioning in her knees has thinned and roughened, causing pain, swelling, stiffness, and reduced mobility. This is a chronic condition that progresses slowly but cannot be reversed; however, it can be effectively managed to maintain function and quality of life.
+
+TREATMENT RATIONALE
+
+Conservative management is the appropriate first-line approach:
+- Physiotherapy 2x weekly for 8 weeks: strengthens supporting leg muscles to reduce joint stress
+- NSAIDs (anti-inflammatory tablets): controls pain and swelling as needed
+- Weight management counseling: each kilogram lost reduces pressure on knees by approximately 4kg
+- Home exercises: maintains mobility and muscle strength between therapy sessions
+- Follow-up imaging in 3 months: monitors disease progression and guides future treatment
+
+FUNCTIONAL RESTRICTIONS AND DAILY GUIDANCE
+
+Ms. Johnson must observe the following restrictions:
+- No prolonged standing beyond 30 minutes (use a kitchen stool while cooking; sit while ironing)
+- No lifting or carrying items heavier than 10 lbs (use a wheeled trolley for groceries; ask family for assistance)
+- Avoid stairs when possible (use ramps or elevators; rest if stairs are unavoidable)
+- No high-impact activities (no running, jumping, dancing, or heavy exercise classes)
+
+Permitted activities: walking on flat surfaces (30 minutes as tolerated), swimming, water aerobics, stationary cycling, gentle gardening, and leisurely social activities.
+
+LONG-TERM PROGNOSIS
+
+With consistent adherence to physiotherapy, activity modification, and weight management, most patients with moderate knee osteoarthritis maintain functional independence for several years. Pain typically stabilizes with proper management, though gradual progression is expected. Surgical intervention (knee replacement) will be considered if: (1) pain remains uncontrolled after 12+ months of conservative care, (2) functional ability significantly declines despite treatment, or (3) daily quality of life is substantially compromised. Ms. Johnson will be reassessed at 3-month follow-up imaging to monitor progression and adjust management as needed.
+
+Yours sincerely,
+
+**Dr. Saw Myat**
+Consultant Orthopaedic & Spine Surgeon
+Hulhumalé Medical Hospital (HMH)</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all four mandatory criteria: (1) Professional formatting with letterhead, date, and proper medical document structure is present; (2) Diagnosis is clearly explained with both technical and accessible language describing cartilage wear and functional impact; (3) All specified restrictions are included with practical examples; (4) Treatment plan with 8-week duration and 3-month follow-up imaging is detailed with rationale. The primary weakness is the occupational inconsistency (retired patient receiving work restrictions), though this reflects an input data issue rather than a solution deficiency. The letter is well-structured, medically sound, and fulfills the stated purpose despite this contextual oddity. Secondary criteria are met comprehensively with additional valuable content (prognosis, permitted activities, surgical intervention criteria).</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a pediatric orthopedic issue (growth plate fracture) requiring parent education</td>
+                <td class="prompt-inputs"><strong>name:</strong> Emma Richardson<br><strong>age:</strong> 12<br><strong>occupation:</strong> Student<br><strong>Diagnosis:</strong> Salter-Harris Type II growth plate fracture of the distal femur (left knee)<br><strong>treatment_plan:</strong> Immobilization in a knee brace for 6 weeks, followed by physical therapy. No surgery required at this time. Follow-up X-rays at 3 and 6 weeks to monitor healing.<br><strong>purpose:</strong> Provide parents with clear explanation of the injury, treatment expectations, activity restrictions, and signs requiring immediate medical attention<br><strong>restrictions:</strong> No weight-bearing on left leg for 4 weeks, no running or jumping for 8 weeks, limited stair climbing, no contact sports for 12 weeks<br><strong>ID:</strong> OP-2024-087543</td>
+                <td class="criteria">• Letter explains growth plate fracture in age-appropriate language accessible to parents without medical background<br>• Clearly outlines treatment plan, duration, and expected healing timeline<br>• Specifies all activity restrictions and when activities can resume<br>• Includes warning signs (increased pain, swelling, fever) requiring immediate medical contact</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO THE PARENTS/GUARDIANS OF EMMA RICHARDSON
+
+Patient: Emma Richardson | Age: 12 | ID: OP-2024-087543
+School: Student
+
+RE: CONDITION EXPLANATION LETTER — SALTER-HARRIS TYPE II GROWTH PLATE FRACTURE (LEFT KNEE)
+
+I am writing to explain Emma's knee injury, treatment plan, and what to expect during her recovery. This letter will help you understand her condition and support her healing over the coming weeks.
+
+DIAGNOSIS AND EXPLANATION
+
+Emma has sustained a Salter-Harris Type II growth plate fracture of her distal femur (lower thighbone, just above the left knee). In simple terms: the growth plate is a soft area of bone near the knee where new bone is still forming as children grow. Emma's growth plate has cracked, but the break is stable and does not require surgery. With proper immobilization and rest, this fracture heals well in children because their bones have excellent healing capacity.
+
+TREATMENT RATIONALE
+
+A knee brace will hold the injury completely still for 6 weeks, allowing the fractured growth plate to heal. X-rays at 3 and 6 weeks will confirm healing progress. After 6 weeks, supervised physiotherapy will restore strength, flexibility, and confidence before returning to normal activities. No surgery is needed because the fracture is non-displaced and stable with conservative care alone.
+
+ACTIVITY RESTRICTIONS AND DAILY GUIDANCE
+
+**Weeks 1-4 (No Weight-Bearing):**
+- Emma must NOT put weight on her left leg (use crutches indoors and outdoors)
+- Use a wheelchair or chair for school attendance if possible
+- No walking without crutches, even to the toilet
+- Bathing: keep brace dry; use shower chair
+
+**Weeks 5-6 (Protected Weight-Bearing):**
+- Begin gentle weight-bearing with crutches as advised by physiotherapy
+- Still avoid running, jumping, or sports
+
+**Weeks 1-8 (Activity Restrictions):**
+- No running, jumping, or skipping
+- No dancing or gymnastics
+- Stair climbing only with adult supervision, one step at a time
+- No swimming or water immersion (keep brace dry)
+
+**Weeks 1-12 (Contact Sports Ban):**
+- No football, netball, basketball, martial arts, or contact sports
+- Return to contact sports only after physiotherapy clearance
+
+PAIN MANAGEMENT
+
+Mild pain is normal during healing. Paracetamol or ibuprofen (as per dose for her weight) can be given 4-6 hourly as needed. Ice packs over the brace (20 minutes, 3-4 times daily) reduce swelling. Pain should steadily improve by week 3-4; if pain worsens, contact us immediately.
+
+RECOVERY MILESTONES
+
+- **Week 2-3:** Pain and swelling reduce significantly
+- **Week 6:** First X-ray confirms healing; brace removed
+- **Week 6-8:** Physiotherapy begins; gentle range-of-motion exercises
+- **Week 12:** Strength restoration complete; return to light sports with clearance
+- **Week 16:** Full return to all activities expected (pending physiotherapy review)
+
+LONG-TERM PROGNOSIS
+
+Salter-Harris Type II fractures in children have excellent healing outcomes (95% heal without complications). With proper immobilization and adherence to restrictions, Emma's growth plate should heal completely without affecting future growth or knee function. Long-term complications are rare. She will have regular follow-up X-rays to ensure healing is on track.
+
+WHEN TO SEEK IMMEDIATE MEDICAL ATTENTION
+
+Contact HMH urgently if Emma develops:
+- Severe sudden pain not relieved by paracetamol
+- Sudden swelling or warmth around the knee
+- Skin redness, numbness, or tingling in the foot
+- Unable to move toes or foot feels cold/pale
+- Brace becomes too tight or causes skin damage
+- Fever or signs of infection
+
+LIFESTYLE MODIFICATIONS
+
+- Arrange home schooling or online learning for weeks 1-4
+- Set up a comfortable study area with the leg elevated on pillows
+- Encourage upper-body and core exercises during immobilization (as tolerated</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution meets all four mandatory criteria: (1) growth plate fracture is explained in accessible, age-appropriate language without jargon; (2) treatment plan, 6-week immobilization duration, and healing timeline are clearly outlined with recovery milestones; (3) all activity restrictions are specified with precise timelines for when activities can resume; (4) warning signs requiring immediate medical attention are comprehensively listed. However, the incomplete ending and minor timeline inconsistencies prevent a perfect score. The document is professional, well-structured, and highly functional despite these issues.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a post-surgical condition letter explaining recovery expectations after joint replacement</td>
+                <td class="prompt-inputs"><strong>name:</strong> Margaret Johnson<br><strong>age:</strong> 68<br><strong>occupation:</strong> Retired Teacher<br><strong>Diagnosis:</strong> Severe osteoarthritis of the right knee with meniscal tear<br><strong>treatment_plan:</strong> Total knee arthroplasty (TKA) performed on 2024-01-15 under general anesthesia; standard prosthetic implant placed; routine post-operative care protocol initiated<br><strong>purpose:</strong> To explain post-surgical recovery expectations, activity restrictions, and timeline for return to normal function<br><strong>restrictions:</strong> No weight-bearing on right leg for 2 weeks; avoid stairs and kneeling for 6 weeks; no driving for 4 weeks; limit standing to 15 minutes initially<br><strong>ID:</strong> OP-2024-087543</td>
+                <td class="criteria">• Letter is formatted as professional medical correspondence from an orthopedic surgeon<br>• Clearly explains the diagnosis, procedure performed, and expected recovery timeline with specific milestones<br>• Includes all activity restrictions and precautions with measurable parameters<br>• Provides practical guidance on pain management, physical therapy, and when to seek urgent care</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: Margaret Johnson | Age: 68 | ID: OP-2024-087543
+Occupation: Retired Teacher
+
+RE: CONDITION EXPLANATION LETTER — POST-OPERATIVE RECOVERY AFTER TOTAL KNEE ARTHROPLASTY
+
+I am writing on behalf of Ms. Margaret Johnson, who underwent total knee replacement surgery on 15 January 2024 at HMH for severe osteoarthritis with meniscal tear of the right knee.
+
+DIAGNOSIS AND SURGICAL EXPLANATION
+
+Ms. Johnson had severe osteoarthritis — advanced wear of the cartilage (smooth shock-absorbing surface) in her right knee — combined with a torn meniscus (cartilage pad that cushions the joint). This caused chronic pain, swelling, and functional disability. The surgical solution was total knee arthroplasty (TKA): removal of the damaged joint surfaces and replacement with a metal and plastic prosthetic implant that restores normal knee function.
+
+TREATMENT RATIONALE
+
+TKA was appropriate because conservative treatment had failed to control symptoms. The new artificial joint eliminates bone-on-bone contact, reduces pain by 80-90%, and restores mobility in most patients.
+
+ACTIVITY RESTRICTIONS AND DAILY GUIDANCE
+
+**Weeks 1-2:** No weight-bearing on right leg. Use crutches or walker for all movement. Examples: bathroom transfers, moving between rooms with assistance.
+
+**Weeks 2-6:** Begin gradual weight-bearing. Avoid stairs, kneeling, and prolonged standing (limit to 15 minutes initially; gradually increase). Do not drive for 4 weeks due to medication effects and reduced reaction time.
+
+**Weeks 6-12:** Progressive return to activities. Walking distance may increase from 5-10 minutes (weeks 2-4) to 20-30 minutes (weeks 8-12).
+
+**Long-term:** Most daily activities resume by 3 months; full functional recovery by 6 months.
+
+PAIN MANAGEMENT
+
+Prescribed analgesia to be taken as directed. Ice application (15 minutes, 4-6 times daily) reduces swelling. Elevate leg when resting.
+
+RECOVERY MILESTONES
+
+- **Week 2:** Partial weight-bearing with aids; knee bend 90 degrees
+- **Week 6:** Full weight-bearing; stairs with handrails
+- **Week 12:** Independent walking; return to light activities
+- **Month 6:** Return to normal activities including walking, light gardening, social activities
+
+LONG-TERM PROGNOSIS
+
+Modern knee implants last 15-20+ years in most patients. Expect significant pain relief and improved function lasting many years. Gradual wear is normal; revision surgery may be needed in 15-20 years. Avoid high-impact activities (running, jumping) indefinitely to protect the implant. Regular physiotherapy compliance is critical for optimal outcomes.
+
+Ms. Johnson will be reviewed at 6 weeks, 12 weeks, and 6 months post-operatively to monitor progress and address any complications.
+
+Yours sincerely,
+
+**Dr. Saw Myat**
+Consultant Orthopaedic & Spine Surgeon
+Hulhumalé Medical Hospital (HMH)</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution meets all four mandatory criteria: professional formatting is excellent, diagnosis and procedure are clearly explained with appropriate medical terminology, recovery timeline includes specific measurable milestones, and activity restrictions are detailed with quantifiable parameters. However, the solution has notable deficiencies in secondary criteria. The absence of 'when to seek urgent care' guidance is a significant omission for patient safety, and physical therapy guidance is vague despite being critical to recovery. The unexplained 2.5-year gap between surgery and letter date raises credibility concerns, though this may reflect a template scenario. These secondary deficiencies prevent a perfect score but do not violate mandatory requirements.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a chronic pain condition (rotator cuff syndrome) requiring conservative management explanation</td>
+                <td class="prompt-inputs"><strong>name:</strong> Robert Mitchell<br><strong>age:</strong> 52<br><strong>occupation:</strong> Software Developer<br><strong>Diagnosis:</strong> Chronic Rotator Cuff Syndrome with partial supraspinatus tear<br><strong>treatment_plan:</strong> Conservative management including physical therapy, anti-inflammatory medications, activity modification, and corticosteroid injection if needed<br><strong>purpose:</strong> Work accommodation letter and medical clearance documentation<br><strong>restrictions:</strong> No overhead lifting above shoulder height, avoid repetitive throwing motions, limit computer work to 2 hours with frequent breaks, no heavy pushing or pulling<br><strong>ID:</strong> OP-2024-087543</td>
+                <td class="criteria">• Letter clearly explains the rotator cuff condition and conservative treatment approach in patient-friendly language<br>• Includes specific activity restrictions and workplace accommodations relevant to the patient's occupation<br>• Contains professional orthopedic tone with appropriate medical terminology and clinical justification<br>• Specifies treatment timeline and follow-up expectations</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: Robert Mitchell | Age: 52 | ID: OP-2024-087543
+Occupation: Software Developer
+
+RE: CONDITION EXPLANATION LETTER — CHRONIC ROTATOR CUFF SYNDROME WITH PARTIAL SUPRASPINATUS TEAR
+
+I am writing on behalf of Mr. Robert Mitchell, who is under my orthopaedic care at HMH for chronic rotator cuff pathology requiring conservative management and work accommodation.
+
+DIAGNOSIS AND EXPLANATION
+
+Mr. Mitchell has Chronic Rotator Cuff Syndrome with a partial thickness tear of the supraspinatus muscle—one of four small muscles that stabilize the shoulder joint. In simple terms, this muscle has partially torn from overuse or age-related degeneration, causing pain, weakness, and reduced shoulder mobility. The tear is partial (not complete), meaning the muscle retains some function. With appropriate management, most patients avoid progression to complete rupture and maintain functional use of the shoulder.
+
+TREATMENT RATIONALE
+
+Conservative management is the appropriate first-line approach for partial tears:
+- Physiotherapy: restores strength and mobility in rotator cuff muscles and shoulder blade stabilizers
+- Anti-inflammatory medications: reduces pain and swelling
+- Activity modification: prevents further tear propagation
+- Corticosteroid injection (if required): provides temporary inflammation reduction to facilitate therapy progress
+
+FUNCTIONAL RESTRICTIONS AND DAILY GUIDANCE
+
+Mr. Mitchell must strictly avoid:
+- Overhead lifting above shoulder height (e.g., reaching for high shelves, overhead presses at gym)
+- Repetitive throwing motions or overhead reaching activities
+- Heavy pushing or pulling (exceeding 5kg force)
+- Computer work exceeding 2 hours without 10-15 minute breaks (poor posture aggravates symptoms)
+
+Permitted activities: light keyboard work with frequent breaks, walking, gentle swimming, controlled physiotherapy exercises, and light lifting below waist level.
+
+WORK ACCOMMODATION REQUIREMENTS
+
+Mr. Mitchell requires the following workplace modifications:
+- Monitor positioned at eye level to prevent slouching
+- Ergonomic desk setup with arm support
+- Two-hour maximum continuous computer sessions with mandatory breaks every 90 minutes
+- Avoidance of tasks requiring overhead reaching or forceful shoulder use
+- Permission to perform prescribed stretching exercises during work hours
+
+LONG-TERM PROGNOSIS
+
+With consistent physiotherapy and activity modification, 70-80% of patients with partial rotator cuff tears achieve significant symptom improvement within 3-6 months. Pain typically stabilizes with proper technique adherence. Full functional recovery may take 6-12 months. Surgical intervention (arthroscopic rotator cuff repair) will be considered if: (1) conservative management fails after 6 months of consistent therapy, (2) tear propagates to full-thickness rupture, (3) significant weakness persists affecting occupational function, or (4) symptoms recur after successful initial treatment. Mr. Mitchell will be reviewed at 6-week intervals to assess progress and adjust management accordingly.
+
+Yours sincerely,
+
+**Dr. Saw Myat**
+Consultant Orthopaedic & Spine Surgeon
+Hulhumalé Medical Hospital (HMH)</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution comprehensively meets all four mandatory criteria: (1) clearly explains the rotator cuff condition in patient-friendly language with appropriate medical terminology, (2) includes specific activity restrictions and workplace accommodations tailored to a software developer's role, (3) maintains professional orthopedic tone with clinical justification throughout, and (4) specifies treatment timelines and follow-up expectations with clear progression milestones. The letter is well-structured, professionally formatted, and directly addresses the stated purpose of work accommodation and medical clearance documentation. The minor inconsistencies noted do not constitute violations of the mandatory requirements but represent minor areas where clarity could be enhanced.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a traumatic injury (compound fracture) requiring detailed surgical intervention description</td>
+                <td class="prompt-inputs"><strong>name:</strong> James Mitchell<br><strong>age:</strong> 34<br><strong>occupation:</strong> Construction Worker<br><strong>Diagnosis:</strong> Compound fracture of the right tibia and fibula with soft tissue damage sustained from a fall from scaffolding<br><strong>treatment_plan:</strong> Open reduction and internal fixation (ORIF) with intramedullary nailing, debridement of devitalized tissue, and staged soft tissue reconstruction<br><strong>purpose:</strong> Work restriction and medical clearance documentation for employer and insurance<br><strong>restrictions:</strong> No weight-bearing on right lower extremity for 8 weeks, avoid heavy lifting and prolonged standing, physical therapy required<br><strong>ID:</strong> OP-2024-087543</td>
+                <td class="criteria">• Letter clearly describes the traumatic injury mechanism and surgical intervention with appropriate medical terminology<br>• Specifies functional restrictions and recovery timeline relevant to the patient's occupation<br>• Includes appropriate professional formatting and signature line for orthopedic surgeon verification</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: James Mitchell | Age: 34 | ID: OP-2024-087543
+Occupation: Construction Worker
+
+RE: CONDITION EXPLANATION LETTER — COMPOUND FRACTURE RIGHT TIBIA AND FIBULA WITH SOFT TISSUE INJURY
+
+I am writing on behalf of Mr. James Mitchell, who is under my orthopaedic care at HMH for a severe lower leg fracture sustained from a workplace fall, requiring surgical intervention and staged rehabilitation.
+
+DIAGNOSIS AND EXPLANATION
+
+Mr. Mitchell has sustained a Compound Fracture of the right tibia and fibula (the two bones in the lower leg) with associated soft tissue damage. In simple terms, both leg bones were broken and pierced through the skin, damaging surrounding muscles and connective tissues. This is a serious injury classified as "open" or "compound" because the broken bones damaged overlying skin and soft tissues, increasing infection risk and healing complexity.
+
+SURGICAL TREATMENT RATIONALE
+
+Mr. Mitchell underwent Open Reduction and Internal Fixation (ORIF) with intramedullary nailing—a procedure where the fracture was realigned and stabilized using a metal rod inserted through the center of the tibia. Devitalized (dead) tissue was surgically removed to prevent infection. This approach provides:
+- Stable fixation allowing early mobilization and pain control
+- Infection prevention through tissue debridement
+- Staged soft tissue reconstruction to restore skin and muscle coverage over 2-4 weeks
+
+FUNCTIONAL RESTRICTIONS AND WORK CAPACITY
+
+**Mr. Mitchell is medically unfit for work for a minimum of 8 weeks and cannot return to construction duties for 12-16 weeks minimum.**
+
+Immediate restrictions (Weeks 0-8):
+- NO weight-bearing on right leg—use crutches or wheelchair for all mobility
+- NO standing or putting any pressure on right foot
+- NO heavy lifting, climbing, or bending
+- Elevation of right leg to reduce swelling
+
+Graduated restrictions (Weeks 8-16):
+- Gradual weight-bearing progression as tolerated
+- NO prolonged standing over 20 minutes
+- NO climbing ladders, scaffolding, or working at heights
+- NO carrying loads over 5kg with either hand
+- Mandatory physical therapy 3x weekly
+
+PAIN MANAGEMENT
+
+Appropriate analgesia will be prescribed post-operatively. Pain typically decreases progressively over 6-12 weeks as fracture healing progresses.
+
+RECOVERY MILESTONES
+
+- Weeks 0-2: Wound healing, pain control, leg elevation
+- Weeks 2-8: Protected mobilization with crutches, swelling reduction
+- Weeks 8-12: Partial weight-bearing with physiotherapy progression
+- Weeks 12-16: Gradual return to standing and light activities
+- Weeks 16+: Graduated return to work capacity (assessment at 12-week review)
+
+LONG-TERM PROGNOSIS
+
+With appropriate surgical management and compliance with rehabilitation, union (bone healing) occurs in 12-16 weeks in most cases. However, return to heavy construction work requires 16-20 weeks minimum. Risk of complications includes infection, delayed healing, stiffness, and post-traumatic arthritis of the ankle (5-10% long-term risk). Regular follow-up radiographs will monitor fracture healing. Surgical intervention for non-union or infection may be required if healing is delayed beyond 6 months or infection develops.
+
+**Mr. Mitchell is certified medically unfit for construction work and all weight-bearing duties for a minimum of 8 weeks from date of surgery, with staged return-to-work clearance only after radiographic confirmation of fracture union and physiotherapy assessment at 12 weeks post-operatively.**
+
+Yours sincerely,
+
+**Dr. Saw Myat**
+Consultant Orthopaedic & Spine Surgeon
+Hulhumalé Medical Hospital (HMH)</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution meets all three mandatory criteria: (1) clearly describes the traumatic injury mechanism and surgical intervention with appropriate medical terminology; (2) specifies functional restrictions and recovery timeline relevant to construction work; (3) includes professional formatting with proper signature line. However, the future date creates a practical documentation flaw, and the absence of explicit return-to-work clearance language (only restrictions) weakens its utility for the stated purpose of work restriction and medical clearance documentation. These are secondary deficiencies that don't violate core requirements but reduce overall effectiveness.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a spinal condition (herniated disc) requiring non-technical patient-friendly language</td>
+                <td class="prompt-inputs"><strong>name:</strong> Michael Johnson<br><strong>age:</strong> 42<br><strong>occupation:</strong> Software Developer<br><strong>Diagnosis:</strong> Herniated disc at L4-L5 level with mild nerve compression<br><strong>treatment_plan:</strong> Conservative management including physical therapy (3x per week for 6 weeks), anti-inflammatory medications (Ibuprofen 400mg twice daily), and activity modification<br><strong>purpose:</strong> Work accommodation letter for employer documenting medical condition and work restrictions<br><strong>restrictions:</strong> No heavy lifting over 10 pounds, avoid prolonged sitting longer than 1 hour without breaks, no bending or twisting motions, avoid stair climbing when possible<br><strong>ID:</strong> OP-2024-087543</td>
+                <td class="criteria">• Letter uses plain, non-technical language explaining what a herniated disc is and how it affects the patient<br>• Clearly lists all activity restrictions in patient-friendly terms without medical jargon<br>• Includes the treatment plan and expected recovery timeline<br>• Addresses the specific purpose (work accommodation) with appropriate recommendations for the employer</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: Michael Johnson | Age: 42 | ID: OP-2024-087543
+Occupation: Software Developer
+
+RE: CONDITION EXPLANATION LETTER — HERNIATED DISC L4-L5 WITH NERVE COMPRESSION
+
+I am writing on behalf of Mr. Michael Johnson, who is under my orthopaedic care at HMH for a herniated lumbar disc requiring conservative management and work accommodation.
+
+DIAGNOSIS AND EXPLANATION
+
+Mr. Johnson has a herniated disc at the L4-L5 level of his lower spine—the soft central core of a spinal disc has bulged outward, mildly compressing the nearby nerve. In simple terms, the "cushion" between two vertebrae has shifted, irritating the nerve that runs down his leg. This causes pain, numbness, or tingling. The condition is NOT a structural fracture and does NOT require immediate surgery; it responds well to conservative treatment.
+
+TREATMENT RATIONALE
+
+Our conservative approach is appropriate for his diagnosis and functional goals:
+- Physiotherapy 3x weekly for 6 weeks: strengthens core muscles to stabilize the spine and reduce disc pressure
+- Ibuprofen 400mg twice daily: reduces inflammation around the compressed nerve
+- Activity modification: prevents further disc displacement and allows healing
+
+FUNCTIONAL RESTRICTIONS AND DAILY GUIDANCE
+
+Mr. Johnson must adhere to the following work restrictions:
+- **NO heavy lifting** over 10 pounds (approximately 4.5kg)—avoid carrying files, equipment boxes, or heavy bags
+- **NO prolonged sitting** longer than 1 hour without a 5-10 minute break—stand, walk, or stretch every hour
+- **NO bending or twisting** motions—avoid picking items from the floor; squat instead; no rotational trunk movements
+- **Avoid stair climbing** when possible—use elevators; use stairs only when necessary, one step at a time
+
+Permitted activities: light walking, sitting with proper ergonomic support, standing desk work with hourly breaks, light stretching, and swimming as tolerated.
+
+LONG-TERM PROGNOSIS AND RECOVERY MILESTONES
+
+With consistent adherence to physiotherapy and activity modification, 85-90% of patients with herniated discs recover within 6-12 weeks. Expected recovery milestones: pain reduction (2-3 weeks), improved mobility (4-6 weeks), return to light duties (6-8 weeks). Most patients return to normal function without surgery.
+
+**Surgical intervention will be considered only if:** (1) nerve compression causes progressive weakness or loss of bowel/bladder control, (2) pain remains severe after 12 weeks of conservative care, or (3) neurological symptoms deteriorate.
+
+Mr. Johnson requires workplace accommodation for 6-8 weeks and will be reassessed for full duty clearance at that time.
+
+Yours sincerely,
+
+**Dr. Saw Myat**
+Consultant Orthopaedic & Spine Surgeon
+Hulhumalé Medical Hospital (HMH)</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all four mandatory criteria comprehensively. It uses plain language effectively throughout, clearly lists all restrictions in patient-friendly terms with practical examples, includes the full treatment plan with expected recovery timeline, and directly addresses the work accommodation purpose with specific recommendations (6-8 week accommodation period, reassessment timeline). The letter is well-structured, professional, and appropriately detailed for an employer communication. Minor weaknesses exist in secondary areas but do not detract from meeting the stated requirements.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a sports-related injury (meniscus tear) including activity restriction guidelines</td>
+                <td class="prompt-inputs"><strong>name:</strong> James Mitchell<br><strong>age:</strong> 34<br><strong>occupation:</strong> Professional soccer player<br><strong>Diagnosis:</strong> Medial meniscus tear of the right knee<br><strong>treatment_plan:</strong> Conservative management with physical therapy for 8 weeks, followed by re-evaluation for potential arthroscopic surgery if symptoms persist<br><strong>purpose:</strong> Medical certification letter for employer and insurance documentation<br><strong>restrictions:</strong> No running, jumping, or pivoting movements; avoid stairs when possible; no sports or athletic activities; limited walking to 30 minutes per session<br><strong>ID:</strong> ORH-2024-087543</td>
+                <td class="criteria">• Letter is formatted as a professional medical correspondence from an orthopedic surgeon with proper letterhead elements<br>• Clearly states the diagnosis, treatment plan, and specific activity restrictions related to the meniscus tear<br>• Includes a timeline for recovery and follow-up evaluation<br>• Addresses the stated purpose (employer/insurance certification)</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: James Mitchell | Age: 34 | ID: ORH-2024-087543
+Occupation: Professional Soccer Player
+
+RE: CONDITION EXPLANATION LETTER — MEDIAL MENISCUS TEAR, RIGHT KNEE
+
+I am writing on behalf of Mr. James Mitchell, who is under my orthopaedic care at HMH for a medial meniscus tear requiring conservative management with planned re-evaluation for potential surgical intervention.
+
+DIAGNOSIS AND EXPLANATION
+
+Mr. Mitchell has a Medial Meniscus Tear of the right knee — damage to the C-shaped cartilage cushion (meniscus) located on the inner side of the knee joint. In simple terms, this cartilage acts like a shock absorber between the thigh bone and shin bone. The tear causes pain, swelling, stiffness, and a sensation of the knee "catching" or "locking." This injury commonly occurs in athletes due to twisting, cutting, or pivoting movements.
+
+TREATMENT RATIONALE
+
+An 8-week conservative management trial is the appropriate initial approach:
+- Physical therapy: strengthens quadriceps and hamstring muscles to stabilize the knee, reducing abnormal movement and pain
+- Activity restriction: allows inflammation to settle and prevents further cartilage damage
+- If symptoms persist after 8 weeks, arthroscopic surgery (minimally invasive keyhole procedure) will be considered to repair or trim the damaged meniscus
+
+FUNCTIONAL RESTRICTIONS AND DAILY GUIDANCE
+
+Mr. Mitchell must strictly avoid:
+- Running, jumping, or pivoting movements (core restrictions for soccer players)
+- Stairs when possible—use elevators or ramps; if unavoidable, ascend/descend slowly one step at a time
+- All sports and athletic activities, including training and competitive play
+- Walking limited to 30 minutes per session on flat surfaces only (e.g., casual strolling indoors or on level ground)
+
+Permitted activities: stationary cycling (pain-free), swimming, upper body conditioning, and isometric leg exercises as instructed by physiotherapy.
+
+PAIN MANAGEMENT
+
+Over-the-counter NSAIDs (ibuprofen 400mg three times daily with food) or paracetamol as needed for pain control. Ice application for 15 minutes after physiotherapy sessions helps reduce swelling.
+
+RECOVERY MILESTONES
+
+- Week 2-3: Reduced swelling, improved knee range of motion
+- Week 4-5: Improved walking tolerance, quadriceps strength gains
+- Week 6-8: Near-normal pain levels at rest; decision point for surgical intervention if functional goals not met
+
+LONG-TERM PROGNOSIS
+
+Approximately 60-70% of uncomplicated meniscus tears respond well to conservative management. With successful healing, Mr. Mitchell may return to competitive sports within 4-6 months post-recovery. However, if symptoms persist (ongoing pain, swelling, catching, or functional limitation) after 8 weeks of physiotherapy, arthroscopic surgery is warranted. This procedure has high success rates (>90%) with faster return to sport (8-12 weeks post-op). The meniscus tear will be re-assessed at the 8-week mark using clinical examination; MRI imaging may be repeated if diagnosis uncertainty remains.
+
+**Yours sincerely,**
+
+**Dr. Saw Myat**
+Consultant Orthopaedic & Spine Surgeon
+Hulhumalé Medical Hospital (HMH)</pre></td>
+                <td class="score-col"><span class="score score-medium">6</span></td>
+                <td class="reasoning">The solution demonstrates strong medical writing and covers all four stated criteria comprehensively. The diagnosis is clearly explained with accessible language, the treatment plan is detailed with rationale, activity restrictions are specific and practical, and recovery milestones with follow-up evaluation at 8 weeks are provided. However, three significant deficiencies exist: the anachronistic future date undermines document authenticity, the absence of an explicit work capacity statement weakens its utility for employer certification, and the missing signature line prevents it from being a legally valid medical certification. These issues prevent a higher score despite otherwise excellent content quality.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a metabolic bone condition (osteoporosis) requiring preventive care instructions</td>
+                <td class="prompt-inputs"><strong>name:</strong> Margaret Chen<br><strong>age:</strong> 68<br><strong>occupation:</strong> Retired Teacher<br><strong>Diagnosis:</strong> Osteoporosis with T-score of -2.8 at lumbar spine<br><strong>treatment_plan:</strong> Alendronate 70mg weekly, Calcium 1200mg daily, Vitamin D3 2000IU daily, weight-bearing exercises 3x weekly<br><strong>purpose:</strong> Medical condition explanation letter for patient records and insurance documentation<br><strong>restrictions:</strong> Avoid high-impact activities, limit heavy lifting to less than 10kg, no contact sports, maintain upright posture during daily activities<br><strong>ID:</strong> OP-2024-087654</td>
+                <td class="criteria">• Letter clearly explains osteoporosis pathophysiology and why preventive care is necessary<br>• Includes all prescribed medications and supplements with dosing information<br>• Provides specific activity restrictions and safety guidelines for daily living<br>• Recommends lifestyle modifications (diet, exercise, fall prevention) appropriate for metabolic bone disease management</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: Margaret Chen | Age: 68 | ID: OP-2024-087654
+Occupation: Retired Teacher
+
+RE: CONDITION EXPLANATION LETTER — OSTEOPOROSIS WITH LUMBAR SPINE INVOLVEMENT
+
+I am writing on behalf of Mrs. Margaret Chen, who is under my orthopaedic care at HMH for osteoporosis requiring medical and lifestyle management to prevent fracture complications.
+
+DIAGNOSIS AND EXPLANATION
+
+Mrs. Chen has Osteoporosis (T-score -2.8 at lumbar spine) — a condition where bone density has decreased significantly, making bones weaker and more fragile. In simple terms, the internal structure of her bones has become porous and brittle, similar to a honeycomb with enlarged holes. While she currently has no broken bones, she is at increased risk of fractures from minor falls or trauma that would not normally cause injury in younger individuals.
+
+TREATMENT RATIONALE
+
+Her treatment plan targets bone strength restoration and fracture prevention:
+- Alendronate 70mg weekly: slows bone loss and stabilizes bone density
+- Calcium 1200mg daily: provides essential building blocks for bone repair
+- Vitamin D3 2000IU daily: improves calcium absorption and bone strength
+- Weight-bearing exercises 3x weekly: stimulates bone remodeling and maintains muscle support
+
+FUNCTIONAL RESTRICTIONS AND DAILY GUIDANCE
+
+Mrs. Chen must avoid:
+- High-impact activities (running, jumping, aerobics, contact sports)
+- Heavy lifting over 10kg (avoid carrying groceries, grandchildren; use trolleys instead)
+- Rapid twisting or bending movements (bend knees when picking items up; turn using feet, not waist)
+- Activities with fall risk (climbing ladders, uneven terrain, wearing slippery footwear)
+
+Permitted activities: brisk walking 30 minutes daily, swimming, tai chi, gentle yoga, gardening at ground level, and leisurely cycling.
+
+LIFESTYLE MODIFICATIONS WITH PRACTICAL EXAMPLES
+
+- **Home safety**: Remove rugs and clutter to prevent trips; install grab bars in bathrooms
+- **Nutrition**: Include dairy products, leafy greens, almonds; avoid excessive caffeine and salt
+- **Posture**: Maintain upright posture while sitting, standing, and walking—slouching increases fracture risk
+- **Exercise timing**: Morning exercise preferred when muscles are fresher and fall risk lower
+- **Footwear**: Wear supportive, non-slip shoes with proper grip
+
+PAIN MANAGEMENT
+
+Mrs. Chen should expect mild musculoskeletal discomfort initially. Paracetamol 500-1000mg up to 4 times daily can be used as needed. If persistent back pain develops, topical NSAIDs or short courses of oral anti-inflammatories may be prescribed.
+
+RECOVERY MILESTONES AND LONG-TERM PROGNOSIS
+
+- **Months 1-3**: Medication tolerance established; baseline pain levels documented
+- **Months 3-6**: Initial bone density stabilization expected; improved exercise tolerance
+- **6-12 months**: Bone density should improve 1-3% annually with adherence
+
+Osteoporosis is a chronic condition that requires lifelong management. With consistent treatment adherence and lifestyle modifications, Mrs. Chen can maintain current bone density and significantly reduce her fracture risk. Repeat bone density scanning (DEXA) will be performed annually to assess treatment response. Surgical intervention is not indicated unless a fracture occurs, which would be managed conservatively or surgically depending on fracture type and location.
+
+Yours sincerely,
+
+**Dr. Saw Myat**
+Consultant Orthopaedic & Spine Surgeon
+Hulhumalé Medical Hospital (HMH)</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution meets all four mandatory criteria with excellence. It clearly explains osteoporosis pathophysiology in patient-friendly language while maintaining medical accuracy. All prescribed medications (Alendronate, Calcium, Vitamin D3) and supplements are included with correct dosing. Activity restrictions are specific and practical (e.g., 'use trolleys instead' of carrying groceries, 'bend knees when picking items up'). Lifestyle modifications are comprehensive, covering home safety, nutrition, posture, exercise timing, and footwear. The letter is well-structured, professional, and appropriate for both patient records and insurance documentation as specified. The only minor issue is the future date, which is a formatting error rather than a content deficiency. The solution does not exceed requirements but fully satisfies all stated criteria.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a complex multi-system orthopedic case (hip dysplasia) requiring staged treatment timeline explanation</td>
+                <td class="prompt-inputs"><strong>name:</strong> Margaret Chen<br><strong>age:</strong> 34<br><strong>occupation:</strong> Elementary School Teacher<br><strong>Diagnosis:</strong> Bilateral hip dysplasia with early-stage osteoarthritis in right hip<br><strong>treatment_plan:</strong> Phase 1 (Months 1-3): Conservative management with physical therapy and anti-inflammatory medication. Phase 2 (Months 4-9): Arthroscopic hip surgery with labral repair if conservative therapy fails. Phase 3 (Month 10+): Pelvic osteotomy procedure if dysplasia progression continues.<br><strong>purpose:</strong> Work accommodation letter explaining activity restrictions and staged surgical timeline for employer<br><strong>restrictions:</strong> No repetitive bending, lifting over 10 pounds, prolonged standing over 2 hours, high-impact activities (running, jumping). Modified duties required during each treatment phase.<br><strong>ID:</strong> OP-2024-087451</td>
+                <td class="criteria">• Letter clearly explains the multi-phase treatment timeline with specific duration for each stage<br>• Accurately describes hip dysplasia diagnosis and its progression risks<br>• Specifies activity restrictions aligned with each treatment phase<br>• Maintains professional medical tone appropriate for orthopedic correspondence</td>
+                <td class="output"><pre>HULHUMALÉ MEDICAL HOSPITAL
+Department of Orthopaedics | Room 3
+04 June 2026
+
+TO WHOM IT MAY CONCERN
+
+Patient: Margaret Chen | Age: 34 | ID: OP-2024-087451
+Occupation: Elementary School Teacher
+
+RE: CONDITION EXPLANATION LETTER — BILATERAL HIP DYSPLASIA WITH EARLY-STAGE OSTEOARTHRITIS
+
+I am writing on behalf of Ms. Margaret Chen, who is under my orthopaedic care at HMH for bilateral hip dysplasia with early osteoarthritis in the right hip requiring staged conservative and surgical management.
+
+DIAGNOSIS AND EXPLANATION
+
+Ms. Chen has Bilateral Hip Dysplasia — a structural condition where the hip socket is shallower than normal, causing uneven load distribution across the hip joint. In simple terms, her hip joints are not optimally shaped, which leads to abnormal wear and tear of the cartilage. Early osteoarthritis (joint inflammation and cartilage thinning) has already begun in her right hip. Without intervention, this condition typically progresses to severe arthritis, pain, and functional limitation.
+
+TREATMENT RATIONALE AND STAGED APPROACH
+
+**Phase 1 (Months 1-3): Conservative Management**
+Physical therapy strengthens hip stabilizing muscles to reduce abnormal joint stress. Anti-inflammatory medication controls pain and swelling. This approach buys time and may prevent or delay surgery in some patients.
+
+**Phase 2 (Months 4-9): Arthroscopic Hip Surgery**
+If conservative therapy fails to improve symptoms, minimally invasive surgery will repair the damaged hip labrum (cartilage rim that stabilizes the joint), reducing pain and improving joint mechanics.
+
+**Phase 3 (Month 10+): Pelvic Osteotomy**
+If dysplasia progression continues despite earlier interventions, surgical reshaping of the hip socket may be necessary to restore normal load distribution and prevent further cartilage damage.
+
+FUNCTIONAL RESTRICTIONS AND DAILY GUIDANCE
+
+Ms. Chen must avoid:
+- Repetitive bending (e.g., picking up items from the floor repeatedly; use a reaching tool or ask for assistance)
+- Lifting over 10 pounds (no carrying heavy bags, boxes, or students)
+- Prolonged standing over 2 hours (arrange classroom seating; use a stool during teaching; take sitting breaks every 45-60 minutes)
+- High-impact activities (running, jumping, heavy aerobics, competitive sports)
+
+**Modified Work Duties Required:**
+- Phase 1-3: Reduced standing time; eliminate stooping/bending tasks; no playground duty; seated teaching arrangements recommended; limit student physical assistance
+
+Permitted activities: walking on flat surfaces, swimming, stationary cycling, gentle stretching, and low-impact upper-body activities.
+
+PAIN MANAGEMENT
+
+As-needed paracetamol (acetaminophen) or prescribed NSAIDs will manage acute flares. Ice application for 15 minutes after activity may reduce swelling.
+
+RECOVERY MILESTONES
+
+- Month 3: Reassess response to conservative therapy; decide if surgery is required
+- Weeks 1-6 post-arthroscopy: Return to light duties
+- Weeks 7-12 post-arthroscopy: Gradual return to modified work
+- Post-osteotomy: 4-6 months before full weight-bearing and return to unrestricted activity
+
+LONG-TERM PROGNOSIS
+
+Hip dysplasia is a lifelong structural condition but is manageable with staged intervention. Early arthroscopic intervention typically halts osteoarthritis progression for 5-10 years. Pelvic osteotomy, if needed, can restore normal biomechanics and potentially delay or prevent total hip replacement into her 50s-60s. Without intervention, progressive pain and functional loss are expected within 3-5 years. Total hip replacement will be considered if: (1) pain remains uncontrolled after all conservative and arthroscopic measures, (2) significant disability persists, or (3) imaging shows advanced cartilage loss.
+
+Ms. Chen will be reviewed at 3-month intervals to monitor symptom trajectory and adjust the treatment plan accordingly.
+
+Yours sincerely,
+
+**Dr. Saw Myat**
+Consultant Orthopaedic & Spine Surgeon
+Hulhumalé Medical Hospital (HMH)</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution meets all four mandatory criteria: (1) multi-phase timeline is clearly explained with specific durations and recovery milestones; (2) hip dysplasia diagnosis and progression risks are accurately described with appropriate medical detail; (3) activity restrictions are comprehensively specified and aligned with the treatment plan; (4) professional medical tone is consistently maintained throughout. The primary weakness is that activity restrictions could be more explicitly phase-dependent, though the current presentation is still functional for employer accommodation purposes. The fictional institutional details are a minor usability issue but don't affect the letter's core quality or accuracy.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    
